@@ -1,0 +1,195 @@
+/* === Reset y base === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background-color: #fdfdfd; /* fondo blanco suave */
+  color: #000; /* texto general negro */
+  line-height: 1.6;
+}
+
+/* === Navbar (header) === */
+.navbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #e6d7f5; /* morado pastel suave */
+  border-bottom: 3px solid #8a4dbf; /* delineado violeta */
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar__start i {
+  font-size: 2rem;
+  color: #8a4dbf; /* ícono violeta */
+}
+
+.navbar__center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.navbar__titulo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #8a4dbf; /* texto morado */
+  text-decoration: none;
+}
+
+.navbar__end {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navbar__link {
+  text-decoration: none;
+  color: #8a4dbf; /* enlaces morados */
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.navbar__link:hover {
+  background-color: #b08cd9; /* tono intermedio al pasar */
+  color: #fff;
+}
+
+/* === Main === */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+/* === Cards === */
+.producto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+.producto__card {
+  background-color: #fff;
+  border-radius: 12px;
+  border: 2px solid #8a4dbf; /* delineado violeta */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  padding: 1rem;
+  width: 280px;
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.producto__imagen {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border: 2px solid #8a4dbf;
+}
+
+.producto__titulo {
+  font-size: 1.3rem;
+  color: #000; /* texto negro */
+  margin-bottom: 0.5rem;
+}
+
+.producto__texto {
+  font-size: 1rem;
+  color: #000; /* texto negro */
+  margin-bottom: 0.5rem;
+}
+
+.precio__valor {
+  font-weight: bold;
+  color: #8a4dbf; /* precio en violeta */
+  font-size: 1.1rem;
+}
+
+/* === Formularios === */
+.contacto__campo {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.contacto__campo label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #000;
+}
+
+.contacto__campo input,
+.contacto__campo textarea,
+.contacto__campo select {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #8a4dbf;
+  border-radius: 6px;
+  background-color: #f3ecfa; /* fondo pastel muy suave */
+  font-size: 1rem;
+  color: #000;
+}
+
+.contacto__boton {
+  background-color: #e6d7f5; /* morado pastel */
+  color: #000;
+  border: 2px solid #8a4dbf;
+  padding: 0.8rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+.contacto__boton:hover {
+  background-color: #b08cd9;
+  color: #fff;
+}
+
+/* === Footer === */
+.footer {
+  flex-shrink: 0;
+  background-color: #e6d7f5; /* morado pastel */
+  border-top: 3px solid #8a4dbf; /* delineado violeta */
+  color: #000; /* texto negro */
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer__columna {
+  flex: 1;
+  text-align: center;
+}
+
+.footer__titulo {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #000;
+}

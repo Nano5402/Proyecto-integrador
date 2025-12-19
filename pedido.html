@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido - Sabores de Girón</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar--light">
+    <div class="navbar__start">
+      <i class='bx bx-book'></i>
+    </div>
+    <div class="navbar__center">
+      <a href="index.html" class="navbar__titulo">Sabores de Girón</a>
+    </div>
+    <div class="navbar__end">
+      <a href="menu.html" class="navbar__link">Menú</a>
+      <a href="pedido.html" class="navbar__link">Pedido</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="encabezado">
+      <h2 class="encabezado__titulo">Realizar Pedido</h2>
+    </section>
+
+    <section class="producto">
+      <div class="producto__card">
+        <h2>Para llevar</h2>
+        <form>
+          <div class="contacto__campo">
+            <label>Nombre:</label>
+            <input type="text" required>
+          </div>
+          <div class="contacto__campo">
+            <label>Dirección:</label>
+            <input type="text" required>
+          </div>
+          <div class="contacto__campo">
+            <label>Pedido:</label>
+            <input type="text">
+          </div>
+          <div class="contacto__campo">
+            <label>Información adicional:</label>
+            <textarea></textarea>
+          </div>
+          <div class="contacto__campo">
+            <label>Entrega:</label>
+            <select>
+              <option>Domicilio</option>
+              <option>Recoger en el lugar</option>
+            </select>
+          </div>
+          <button type="submit" class="contacto__boton">Enviar Pedido</button>
+        </form>
+      </div>
+
+      <div class="producto__card">
+        <h2>Comer en el sitio</h2>
+        <form>
+          <div class="contacto__campo">
+            <label>Número de mesa:</label>
+            <input type="number" required>
+          </div>
+          <div class="contacto__campo">
+            <label>Atendido por:</label>
+            <input type="text">
+          </div>
+          <div class="contacto__campo">
+            <label>Pedido:</label>
+            <input type="text">
+          </div>
+          <div class="contacto__campo">
+            <label>Método de pago:</label>
+            <select>
+              <option>Efectivo</option>
+              <option>Tarjeta</option>
+              <option>Nequi / Daviplata</option>
+            </select>
+          </div>
+          <button type="submit" class="contacto__boton">Enviar Pedido</button>
+        </form>
+      </div>
+    </section>
+  </main>
