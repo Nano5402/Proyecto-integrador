@@ -14,8 +14,8 @@ body {
   flex-direction: column;
   min-height: 100vh;
   font-family: 'Poppins', sans-serif;
-  background-color: #fdfdfd; /* fondo blanco suave */
-  color: #000; /* texto general negro */
+  background-color: #fdfdfd;
+  color: #000;
   line-height: 1.6;
 }
 
@@ -25,8 +25,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #e6d7f5; /* morado pastel suave */
-  border-bottom: 3px solid #8a4dbf; /* delineado violeta */
+  background-color: #e6d7f5;
+  border-bottom: 2px solid #8a4dbf; /* ✅ borde más angosto */
   padding: 1rem 2rem;
   position: sticky;
   top: 0;
@@ -35,7 +35,7 @@ body {
 
 .navbar__start i {
   font-size: 2rem;
-  color: #8a4dbf; /* ícono violeta */
+  color: #8a4dbf;
 }
 
 .navbar__center {
@@ -47,7 +47,7 @@ body {
 .navbar__titulo {
   font-size: 2rem;
   font-weight: bold;
-  color: #8a4dbf; /* texto morado */
+  color: #8a4dbf;
   text-decoration: none;
 }
 
@@ -58,7 +58,7 @@ body {
 
 .navbar__link {
   text-decoration: none;
-  color: #8a4dbf; /* enlaces morados */
+  color: #8a4dbf;
   font-weight: 500;
   font-size: 1rem;
   padding: 0.3rem 0.5rem;
@@ -67,7 +67,7 @@ body {
 }
 
 .navbar__link:hover {
-  background-color: #b08cd9; /* tono intermedio al pasar */
+  background-color: #b08cd9;
   color: #fff;
 }
 
@@ -81,6 +81,23 @@ main {
   padding: 2rem 1rem;
 }
 
+/* === Eslogan === */
+.eslogan {
+  text-align: center;
+  margin: 2rem 1rem;
+  padding: 1rem 2rem;
+  background-color: #fdf9ff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  max-width: 800px;
+}
+
+.eslogan__texto {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #444;
+}
+
 /* === Cards === */
 .producto {
   display: flex;
@@ -91,41 +108,47 @@ main {
 }
 
 .producto__card {
-  background-color: #fff;
-  border-radius: 12px;
-  border: 2px solid #8a4dbf; /* delineado violeta */
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  padding: 1rem;
+  background-color: #fdf9ff;
+  border-radius: 16px;
+  border: 1px solid #8a4dbf; /* ✅ borde más angosto */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
   width: 280px;
   text-align: center;
   word-wrap: break-word;
   overflow-wrap: break-word;
+  transition: box-shadow 0.3s ease;
+}
+
+.producto__card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
 .producto__imagen {
   width: 100%;
   height: 180px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 12px;
   margin-bottom: 1rem;
-  border: 2px solid #8a4dbf;
+  border: none;
 }
 
 .producto__titulo {
   font-size: 1.3rem;
-  color: #000; /* texto negro */
+  color: #333;
   margin-bottom: 0.5rem;
 }
 
 .producto__texto {
   font-size: 1rem;
-  color: #000; /* texto negro */
+  color: #444;
   margin-bottom: 0.5rem;
+  line-height: 1.5;
 }
 
 .precio__valor {
   font-weight: bold;
-  color: #8a4dbf; /* precio en violeta */
+  color: #8a4dbf;
   font-size: 1.1rem;
 }
 
@@ -149,15 +172,15 @@ main {
   padding: 0.7rem;
   border: 1px solid #8a4dbf;
   border-radius: 6px;
-  background-color: #f3ecfa; /* fondo pastel muy suave */
+  background-color: #f3ecfa;
   font-size: 1rem;
   color: #000;
 }
 
 .contacto__boton {
-  background-color: #e6d7f5; /* morado pastel */
+  background-color: #e6d7f5;
   color: #000;
-  border: 2px solid #8a4dbf;
+  border: 1px solid #8a4dbf; /* ✅ borde más angosto */
   padding: 0.8rem 1.5rem;
   border-radius: 6px;
   cursor: pointer;
@@ -173,9 +196,9 @@ main {
 /* === Footer === */
 .footer {
   flex-shrink: 0;
-  background-color: #e6d7f5; /* morado pastel */
-  border-top: 3px solid #8a4dbf; /* delineado violeta */
-  color: #000; /* texto negro */
+  background-color: #e6d7f5;
+  border-top: 2px solid #8a4dbf; /* ✅ borde más angosto */
+  color: #000;
   padding: 2rem;
   display: flex;
   justify-content: space-between;
@@ -192,4 +215,30 @@ main {
   font-weight: bold;
   margin-bottom: 0.5rem;
   color: #000;
+}
+
+.footer__link {
+  color: #8a4dbf; /* violeta delineado */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+.footer__link:hover {
+  color: #b08cd9; /* tono más suave al pasar */
+  text-decoration: underline;
+}
+
+/* Mantengo la navbar fija arriba */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1100; /* por encima de sidebar y contenido */
+}
+
+/* Compenso el espacio de la navbar para que no tape el contenido */
+main {
+  padding-top: 80px; /* ajusta según la altura real de tu navbar */
 }

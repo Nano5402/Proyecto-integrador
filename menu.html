@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Menú - Sabores de Girón</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- CSS específico del menú -->
+  <link rel="stylesheet" href="menu.css" />
+  <!-- Íconos -->
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
 </head>
 <body>
   <!-- Navbar -->
@@ -21,37 +27,177 @@
     </div>
   </nav>
 
+<!-- Sidebar con íconos de Boxicons -->
+<aside class="sidebar">
+  <a href="#hamburguesas" title="Hamburguesas"><i class='bx bx-food-menu'></i></a>
+  <a href="#perros" title="Perros"><i class='bx bx-baguette'></i></a>
+  <a href="#papas" title="Papas"><i class='bx bx-bowl-hot'></i></a>
+  <a href="#tipicos" title="Comidas típicas"><i class='bx bx-restaurant'></i></a>
+  <a href="#bebidas" title="Bebidas"><i class='bx bx-drink'></i></a>
+</aside>
+
   <main>
-    <section class="encabezado">
-      <h2 class="encabezado__titulo">Platos más pedidos</h2>
+    <!-- Eslogan -->
+    <section class="eslogan">
+      <p class="eslogan__texto">“Descubro y presento sabores auténticos de Santander en cada plato.”</p>
     </section>
 
-    <section class="producto">
-      <!-- Cards de platos -->
+    <!-- Hamburguesas -->
+    <section id="hamburguesas" class="producto" aria-label="Hamburguesas">
+      <div class="producto__card">
+        <img src="hamburguesa_sencilla.jpg" alt="Hamburguesa sencilla" class="producto__imagen">
+        <h2 class="producto__titulo">Hamburguesa sencilla</h2>
+        <p class="producto__texto">Clásica con carne, queso y vegetales frescos.</p>
+        <p class="precio__valor">$12.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="hamburguesa_especial.jpg" alt="Hamburguesa especial" class="producto__imagen">
+        <h2 class="producto__titulo">Hamburguesa especial</h2>
+        <p class="producto__texto">Doble carne, bacon, pollo desmechado,queso y salsas artesanales.</p>
+        <p class="precio__valor">$18.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="hamburguesa_barril.jpg" alt="Hamburguesa al barril" class="producto__imagen">
+        <h2 class="producto__titulo">Hamburguesa al barril</h2>
+        <p class="producto__texto">Receta exclusiva con nuestras deliciosas carnes ahumadas al barril.</p>
+        <p class="precio__valor">$20.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="hamburguesa_santandereana.jpg" alt="Hamburguesa santandereana" class="producto__imagen">
+        <h2 class="producto__titulo">Hamburguesa santandereana</h2>
+        <p class="producto__texto">Una exquisita hamburguesa con su carne al carbon, pollo desmechado en nuestra tartara, carne oreada, carne a la llanera y deliciosa arepa amarilla.</p>
+        <p class="precio__valor">$22.000</p>
+      </div>
+    </section>
+
+    <!-- Perros -->
+    <section id="perros" class="producto" aria-label="Perros calientes">
+      <div class="producto__card">
+        <img src="perro_sencillo.jpg" alt="Perro sencillo" class="producto__imagen">
+        <h2 class="producto__titulo">Perro sencillo</h2>
+        <p class="producto__texto">Pan suave, salchicha y salsas clásicas.</p>
+        <p class="precio__valor">$10.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="perro_especial.jpg" alt="Perro especial" class="producto__imagen">
+        <h2 class="producto__titulo">Perro especial</h2>
+        <p class="producto__texto">Delicioso perro con pollo desmechado y bañado en nuestra deliciosa tartara, bacon y queso gratinado.</p>
+        <p class="precio__valor">$15.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="perro_barril.jpg" alt="Perro al barril" class="producto__imagen">
+        <h2 class="producto__titulo">Perro al barril</h2>
+        <p class="producto__texto">Delicioso perro acompañado con trozos de nuestra espectacular carne ahumada al barril.</p>
+        <p class="precio__valor">$17.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="perro_santandereano.jpg" alt="Perro santandereano" class="producto__imagen">
+        <h2 class="producto__titulo">Perro santandereano</h2>
+        <p class="producto__texto">Un perro con una deliciosa salchicha tipo americana, trozos de carne oreada y chorizo artesanal acompañdo de cebolla, salsas de la casa y queso.</p>
+        <p class="precio__valor">$18.000</p>
+      </div>
+    </section>
+
+    <!-- Papas -->
+    <section id="papas" class="producto" aria-label="Papas">
+            <div class="producto__card">
+        <img src="salchipapa.jpg" alt="Salchipapa" class="producto__imagen">
+        <h2 class="producto__titulo">Salchipapa</h2>
+        <p class="producto__texto">Papas fritas con salchicha y salsas.</p>
+        <p class="precio__valor">$12.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="choripapa.jpg" alt="Choripapa" class="producto__imagen">
+        <h2 class="producto__titulo">Choripapa</h2>
+        <p class="producto__texto">Papas fritas con chorizo y salsas.</p>
+        <p class="precio__valor">$14.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="papas_barril.jpg" alt="Papas locas al barril" class="producto__imagen">
+        <h2 class="producto__titulo">Papas locas al barril</h2>
+        <p class="producto__texto">Una espectacular cama de papas amrillas, con una gran variedad de carnes ahumadas al barril (chorizo artesana, chicharron carnudo, bondiola de cerdo y costilla de cerdo).</p>
+        <p class="precio__valor">$26.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="papas_santandereanas.jpg" alt="Papas locas santandereanas" class="producto__imagen">
+        <h2 class="producto__titulo">Papas locas santandereanas</h2>
+        <p class="producto__texto">Una deliciosa cama de papa, con chorizo 100% artesanal, salchicha americana, carne oreada, arepa amarilla, chicharrón carnudo y una deliciosa salsa de la casa.</p>
+        <p class="precio__valor">$26.000</p>
+      </div>
+    </section>
+
+    <!-- Comidas típicas -->
+    <section id="tipicos" class="producto" aria-label="Platos típicos">
+            <div class="producto__card">
+        <img src="oreada.jpg" alt="Carne oreada" class="producto__imagen">
+        <h2 class="producto__titulo">Carne oreada</h2>
+        <p class="producto__texto">Marinada y secada al sol, acompañada de papa y yuca al vapor.</p>
+        <p class="precio__valor">$25.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="llanera.jpg" alt="Carne a la llanera" class="producto__imagen">
+        <h2 class="producto__titulo">Carne a la llanera</h2>
+        <p class="producto__texto">Asada al estilo tradicional llanero, acompañada de papa y yuca al vapor.</p>
+        <p class="precio__valor">$22.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="mute.jpg" alt="Mute santandereano" class="producto__imagen">
+        <h2 class="producto__titulo">Mute santandereano</h2>
+        <p class="producto__texto">Sopa típica con maíz y carnes, acompañado de arroz, papa, yuca y ají.</p>
+        <p class="precio__valor">$15.000</p>
+      </div>
       <div class="producto__card">
         <img src="cabro.jpg" alt="Cabro con pepitoria" class="producto__imagen">
         <h2 class="producto__titulo">Cabro con pepitoria</h2>
-        <p class="producto__texto">Carne cocinada lentamente con arroz y salsa de pepitoria.</p>
+        <p class="producto__texto">Carne cocinada lentamente con arroz y pepitoria.</p>
         <p class="precio__valor">$22.000</p>
       </div>
+    </section>
 
+    <!-- Bebidas -->
+    <section id="bebidas" class="producto" aria-label="Bebidas">
       <div class="producto__card">
-        <img src="fritanga.jpg" alt="Fritanga santandereana" class="producto__imagen">
-        <h2 class="producto__titulo">Fritanga santandereana</h2>
-        <p class="producto__texto">Papa amarilla, chorizo, rellena, chicharrón, capón y carne de cerdo.</p>
-        <p class="precio__valor">$20.000</p>
+        <img src="limonada.jpg" alt="Limonada de panela" class="producto__imagen">
+        <h2 class="producto__titulo">Limonada de panela</h2>
+        <p class="producto__texto">Refrescante bebida tradicional.</p>
+        <p class="precio__valor">$8.000</p>
       </div>
-
       <div class="producto__card">
-        <img src="oreada.jpg" alt="Carne oreada" class="producto__imagen">
-        <h2 class="producto__titulo">Carne oreada</h2>
-        <p class="producto__texto">Marinada, secada al sol y asada al estilo tradicional.</p>
-        <p class="precio__valor">$18.000</p>
+        <img src="refajo.jpg" alt="Refajo con guarapo" class="producto__imagen">
+        <h2 class="producto__titulo">Refajo con guarapo</h2>
+        <p class="producto__texto">Mezcla típica colombiana.</p>
+        <p class="precio__valor">$12.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="cocacola.jpg" alt="Coca Cola" class="producto__imagen">
+        <h2 class="producto__titulo">Coca Cola</h2>
+        <p class="producto__texto">Personal, 2 lt y 3 lt.</p>
+        <p class="precio__valor">Desde $4.000</p>
+      </div>
+      <div class="producto__card">
+        <img src="cerveza.jpg" alt="Cerveza" class="producto__imagen">
+        <h2 class="producto__titulo">Cerveza</h2>
+        <p class="producto__texto">Bien fría, varias marcas.</p>
+        <p class="precio__valor">Desde $5.000</p>
       </div>
     </section>
   </main>
 
+  <!-- Footer -->
   <footer class="footer">
+    <div class="footer__columna">
+      <h3 class="footer__titulo">Horario</h3>
+      <p>Lunes a sábado: 12pm - 8pm</p>
+      <p>Domingos: 12pm - 4pm</p>
+    </div>
+    <div class="footer__columna">
+      <h3 class="footer__titulo">Ubicación</h3>
+      <p>Girón, Santander</p>
+    </div>
+    <div class="footer__columna">
+      <h3 class="footer__titulo">Sígueme</h3>
+      <p><a href="https://www.instagram.com/Nano__0204" target="_blank" class="footer__link">@Nano__0204</a></p>
+    </div>
   </footer>
 </body>
 </html>
