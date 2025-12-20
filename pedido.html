@@ -1,13 +1,19 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Pedido - Sabores de Girón</title>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- CSS específico de pedidos -->
+  <link rel="stylesheet" href="pedido.css" />
+  <!-- Íconos -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
 </head>
 <body>
-  <!-- Navbar -->
+  <!-- Navbar fija -->
   <nav class="navbar navbar--light">
     <div class="navbar__start">
       <i class='bx bx-book'></i>
@@ -22,66 +28,338 @@
   </nav>
 
   <main>
-    <section class="encabezado">
-      <h2 class="encabezado__titulo">Realizar Pedido</h2>
-    </section>
+    <section class="pedido">
+      <h1 class="pedido__titulo">Realiza tu pedido</h1>
 
-    <section class="producto">
-      <div class="producto__card">
-        <h2>Para llevar</h2>
-        <form>
-          <div class="contacto__campo">
-            <label>Nombre:</label>
-            <input type="text" required>
-          </div>
-          <div class="contacto__campo">
-            <label>Dirección:</label>
-            <input type="text" required>
-          </div>
-          <div class="contacto__campo">
-            <label>Pedido:</label>
-            <input type="text">
-          </div>
-          <div class="contacto__campo">
-            <label>Información adicional:</label>
-            <textarea></textarea>
-          </div>
-          <div class="contacto__campo">
-            <label>Entrega:</label>
-            <select>
-              <option>Domicilio</option>
-              <option>Recoger en el lugar</option>
-            </select>
-          </div>
-          <button type="submit" class="contacto__boton">Enviar Pedido</button>
-        </form>
-      </div>
+      <form class="pedido__form" action="#" method="post">
+        <!-- Datos del cliente -->
+        <fieldset class="pedido__cliente">
+          <legend>Datos del cliente</legend>
 
-      <div class="producto__card">
-        <h2>Comer en el sitio</h2>
-        <form>
-          <div class="contacto__campo">
-            <label>Número de mesa:</label>
-            <input type="number" required>
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required>
+
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" name="telefono" required>
+
+          <label for="direccion">Dirección</label>
+          <input type="text" id="direccion" name="direccion" required>
+        </fieldset>
+
+        <!-- Carrito: productos del pedido -->
+        <h2 class="pedido__subtitulo">Productos del pedido</h2>
+
+        <!-- Producto 1 -->
+        <fieldset class="item" id="item1">
+          <legend>Producto 1</legend>
+
+          <!-- Radios de categoría (ocultos visualmente, activados con labels) -->
+          <input type="radio" id="i1-cat-h" name="i1-categoria" value="hamburguesa" class="cat-radio" required>
+          <input type="radio" id="i1-cat-p" name="i1-categoria" value="perro"       class="cat-radio">
+          <input type="radio" id="i1-cat-pa" name="i1-categoria" value="papas"      class="cat-radio">
+          <input type="radio" id="i1-cat-t" name="i1-categoria" value="tipico"      class="cat-radio">
+          <input type="radio" id="i1-cat-b" name="i1-categoria" value="bebida"      class="cat-radio">
+
+          <p class="pedido__grupo-label">Categoría</p>
+          <div class="pedido__categorias">
+            <label class="radio" for="i1-cat-h"><span>Hamburguesas</span></label>
+            <label class="radio" for="i1-cat-p"><span>Perros calientes</span></label>
+            <label class="radio" for="i1-cat-pa"><span>Papas</span></label>
+            <label class="radio" for="i1-cat-t"><span>Comidas típicas</span></label>
+            <label class="radio" for="i1-cat-b"><span>Bebidas</span></label>
           </div>
-          <div class="contacto__campo">
-            <label>Atendido por:</label>
-            <input type="text">
+
+          <div class="prod">
+            <!-- Hamburguesas -->
+            <div class="prod-select i1-h">
+              <label for="i1-producto-h">Producto</label>
+              <select id="i1-producto-h" name="i1-producto">
+                <option value="">Selecciona una hamburguesa</option>
+                <option value="hamburguesa_sencilla">Hamburguesa sencilla</option>
+                <option value="hamburguesa_especial">Hamburguesa especial</option>
+                <option value="hamburguesa_barril">Hamburguesa al barril</option>
+                <option value="hamburguesa_santandereana">Hamburguesa santandereana</option>
+              </select>
+            </div>
+
+            <!-- Perros -->
+            <div class="prod-select i1-p">
+              <label for="i1-producto-p">Producto</label>
+              <select id="i1-producto-p" name="i1-producto">
+                <option value="">Selecciona un perro</option>
+                <option value="perro_sencillo">Perro sencillo</option>
+                <option value="perro_especial">Perro especial</option>
+                <option value="perro_barril">Perro al barril</option>
+                <option value="perro_santandereano">Perro santandereano</option>
+              </select>
+            </div>
+
+            <!-- Papas -->
+            <div class="prod-select i1-pa">
+              <label for="i1-producto-pa">Producto</label>
+              <select id="i1-producto-pa" name="i1-producto">
+                <option value="">Selecciona unas papas</option>
+                <option value="salchipapa">Salchipapa</option>
+                <option value="choripapa">Choripapa</option>
+                <option value="papas_barril">Papas locas al barril</option>
+                <option value="papas_santandereanas">Papas locas santandereanas</option>
+              </select>
+            </div>
+
+            <!-- Típicos -->
+            <div class="prod-select i1-t">
+              <label for="i1-producto-t">Producto</label>
+              <select id="i1-producto-t" name="i1-producto">
+                <option value="">Selecciona un plato típico</option>
+                <option value="oreada">Carne oreada</option>
+                <option value="llanera">Carne a la llanera</option>
+                <option value="mute">Mute santandereano</option>
+                <option value="cabro">Cabro con pepitoria</option>
+              </select>
+            </div>
+
+            <!-- Bebidas -->
+            <div class="prod-select i1-b">
+              <label for="i1-producto-b">Producto</label>
+              <select id="i1-producto-b" name="i1-producto">
+                <option value="">Selecciona una bebida</option>
+                <option value="limonada">Limonada de panela</option>
+                <option value="refajo">Refajo con guarapo</option>
+                <option value="cocacola">Coca Cola</option>
+                <option value="cerveza">Cerveza</option>
+              </select>
+            </div>
           </div>
-          <div class="contacto__campo">
-            <label>Pedido:</label>
-            <input type="text">
+
+          <div class="item__fila">
+            <label for="i1-cantidad">Cantidad</label>
+            <input type="number" id="i1-cantidad" name="i1-cantidad" min="1" required>
           </div>
-          <div class="contacto__campo">
-            <label>Método de pago:</label>
-            <select>
-              <option>Efectivo</option>
-              <option>Tarjeta</option>
-              <option>Nequi / Daviplata</option>
-            </select>
+
+          <div class="item__fila">
+            <label for="i1-nota">Nota (opcional)</label>
+            <input type="text" id="i1-nota" name="i1-nota" placeholder="Ej: sin cebolla, extra salsa...">
           </div>
-          <button type="submit" class="contacto__boton">Enviar Pedido</button>
-        </form>
-      </div>
+        </fieldset>
+
+        <!-- Producto 2 (collapsible con checkbox) -->
+        <input type="checkbox" id="toggle-item2" class="toggle-item">
+        <label class="toggle-item__label" for="toggle-item2">Agregar producto 2</label>
+
+        <fieldset class="item" id="item2">
+          <legend>Producto 2</legend>
+
+          <input type="radio" id="i2-cat-h" name="i2-categoria" value="hamburguesa" class="cat-radio">
+          <input type="radio" id="i2-cat-p" name="i2-categoria" value="perro"       class="cat-radio">
+          <input type="radio" id="i2-cat-pa" name="i2-categoria" value="papas"      class="cat-radio">
+          <input type="radio" id="i2-cat-t" name="i2-categoria" value="tipico"      class="cat-radio">
+          <input type="radio" id="i2-cat-b" name="i2-categoria" value="bebida"      class="cat-radio">
+
+          <p class="pedido__grupo-label">Categoría</p>
+          <div class="pedido__categorias">
+            <label class="radio" for="i2-cat-h"><span>Hamburguesas</span></label>
+            <label class="radio" for="i2-cat-p"><span>Perros calientes</span></label>
+            <label class="radio" for="i2-cat-pa"><span>Papas</span></label>
+            <label class="radio" for="i2-cat-t"><span>Comidas típicas</span></label>
+            <label class="radio" for="i2-cat-b"><span>Bebidas</span></label>
+          </div>
+
+          <div class="prod">
+            <div class="prod-select i2-h">
+              <label for="i2-producto-h">Producto</label>
+              <select id="i2-producto-h" name="i2-producto">
+                <option value="">Selecciona una hamburguesa</option>
+                <option value="hamburguesa_sencilla">Hamburguesa sencilla</option>
+                <option value="hamburguesa_especial">Hamburguesa especial</option>
+                <option value="hamburguesa_barril">Hamburguesa al barril</option>
+                <option value="hamburguesa_santandereana">Hamburguesa santandereana</option>
+              </select>
+            </div>
+            <div class="prod-select i2-p">
+              <label for="i2-producto-p">Producto</label>
+              <select id="i2-producto-p" name="i2-producto">
+                <option value="">Selecciona un perro</option>
+                <option value="perro_sencillo">Perro sencillo</option>
+                <option value="perro_especial">Perro especial</option>
+                <option value="perro_barril">Perro al barril</option>
+                <option value="perro_santandereano">Perro santandereano</option>
+              </select>
+            </div>
+            <div class="prod-select i2-pa">
+              <label for="i2-producto-pa">Producto</label>
+              <select id="i2-producto-pa" name="i2-producto">
+                <option value="">Selecciona unas papas</option>
+                <option value="salchipapa">Salchipapa</option>
+                <option value="choripapa">Choripapa</option>
+                <option value="papas_barril">Papas locas al barril</option>
+                <option value="papas_santandereanas">Papas locas santandereanas</option>
+              </select>
+            </div>
+            <div class="prod-select i2-t">
+              <label for="i2-producto-t">Producto</label>
+              <select id="i2-producto-t" name="i2-producto">
+                <option value="">Selecciona un plato típico</option>
+                <option value="oreada">Carne oreada</option>
+                <option value="llanera">Carne a la llanera</option>
+                <option value="mute">Mute santandereano</option>
+                <option value="cabro">Cabro con pepitoria</option>
+              </select>
+            </div>
+            <div class="prod-select i2-b">
+              <label for="i2-producto-b">Producto</label>
+              <select id="i2-producto-b" name="i2-producto">
+                <option value="">Selecciona una bebida</option>
+                <option value="limonada">Limonada de panela</option>
+                <option value="refajo">Refajo con guarapo</option>
+                <option value="cocacola">Coca Cola</option>
+                <option value="cerveza">Cerveza</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="item__fila">
+            <label for="i2-cantidad">Cantidad</label>
+            <input type="number" id="i2-cantidad" name="i2-cantidad" min="1">
+          </div>
+
+          <div class="item__fila">
+            <label for="i2-nota">Nota (opcional)</label>
+            <input type="text" id="i2-nota" name="i2-nota" placeholder="Ej: sin cebolla, extra salsa...">
+          </div>
+        </fieldset>
+
+        <!-- Producto 3 (collapsible) -->
+        <input type="checkbox" id="toggle-item3" class="toggle-item">
+        <label class="toggle-item__label" for="toggle-item3">Agregar producto 3</label>
+
+        <fieldset class="item" id="item3">
+          <legend>Producto 3</legend>
+
+          <input type="radio" id="i3-cat-h" name="i3-categoria" value="hamburguesa" class="cat-radio">
+          <input type="radio" id="i3-cat-p" name="i3-categoria" value="perro"       class="cat-radio">
+          <input type="radio" id="i3-cat-pa" name="i3-categoria" value="papas"      class="cat-radio">
+          <input type="radio" id="i3-cat-t" name="i3-categoria" value="tipico"      class="cat-radio">
+          <input type="radio" id="i3-cat-b" name="i3-categoria" value="bebida"      class="cat-radio">
+
+          <p class="pedido__grupo-label">Categoría</p>
+          <div class="pedido__categorias">
+            <label class="radio" for="i3-cat-h"><span>Hamburguesas</span></label>
+            <label class="radio" for="i3-cat-p"><span>Perros calientes</span></label>
+            <label class="radio" for="i3-cat-pa"><span>Papas</span></label>
+            <label class="radio" for="i3-cat-t"><span>Comidas típicas</span></label>
+            <label class="radio" for="i3-cat-b"><span>Bebidas</span></label>
+          </div>
+
+          <div class="prod">
+            <div class="prod-select i3-h">
+              <label for="i3-producto-h">Producto</label>
+              <select id="i3-producto-h" name="i3-producto">
+                <option value="">Selecciona una hamburguesa</option>
+                <option value="hamburguesa_sencilla">Hamburguesa sencilla</option>
+                <option value="hamburguesa_especial">Hamburguesa especial</option>
+                <option value="hamburguesa_barril">Hamburguesa al barril</option>
+                <option value="hamburguesa_santandereana">Hamburguesa santandereana</option>
+              </select>
+            </div>
+            <div class="prod-select i3-p">
+              <label for="i3-producto-p">Producto</label>
+              <select id="i3-producto-p" name="i3-producto">
+                <option value="">Selecciona un perro</option>
+                <option value="perro_sencillo">Perro sencillo</option>
+                <option value="perro_especial">Perro especial</option>
+                <option value="perro_barril">Perro al barril</option>
+                <option value="perro_santandereano">Perro santandereano</option>
+              </select>
+            </div>
+            <div class="prod-select i3-pa">
+              <label for="i3-producto-pa">Producto</label>
+              <select id="i3-producto-pa" name="i3-producto">
+                <option value="">Selecciona unas papas</option>
+                <option value="salchipapa">Salchipapa</option>
+                <option value="choripapa">Choripapa</option>
+                <option value="papas_barril">Papas locas al barril</option>
+                <option value="papas_santandereanas">Papas locas santandereanas</option>
+              </select>
+            </div>
+            <div class="prod-select i3-t">
+              <label for="i3-producto-t">Producto</label>
+              <select id="i3-producto-t" name="i3-producto">
+                <option value="">Selecciona un plato típico</option>
+                <option value="oreada">Carne oreada</option>
+                <option value="llanera">Carne a la llanera</option>
+                <option value="mute">Mute santandereano</option>
+                <option value="cabro">Cabro con pepitoria</option>
+              </select>
+            </div>
+            <div class="prod-select i3-b">
+              <label for="i3-producto-b">Producto</label>
+              <select id="i3-producto-b" name="i3-producto">
+                <option value="">Selecciona una bebida</option>
+                <option value="limonada">Limonada de panela</option>
+                <option value="refajo">Refajo con guarapo</option>
+                <option value="cocacola">Coca Cola</option>
+                <option value="cerveza">Cerveza</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="item__fila">
+            <label for="i3-cantidad">Cantidad</label>
+            <input type="number" id="i3-cantidad" name="i3-cantidad" min="1">
+          </div>
+
+          <div class="item__fila">
+            <label for="i3-nota">Nota (opcional)</label>
+            <input type="text" id="i3-nota" name="i3-nota" placeholder="Ej: sin cebolla, extra salsa...">
+          </div>
+        </fieldset>
+
+        <!-- Enviar -->
+        <button type="submit" class="pedido__boton">Enviar pedido</button>
+        <!-- Resumen del pedido (mockup) -->
+<section class="pedido__resumen">
+  <h2>Resumen del pedido</h2>
+  <div class="resumen__lista">
+    <div class="resumen__item">
+      <span class="resumen__producto">Hamburguesa especial</span>
+      <span class="resumen__cantidad">x2</span>
+      <span class="resumen__precio">$24.000</span>
+    </div>
+    <div class="resumen__item">
+      <span class="resumen__producto">Perro santandereano</span>
+      <span class="resumen__cantidad">x1</span>
+      <span class="resumen__precio">$10.000</span>
+    </div>
+    <div class="resumen__item">
+      <span class="resumen__producto">Limonada de panela</span>
+      <span class="resumen__cantidad">x3</span>
+      <span class="resumen__precio">$9.000</span>
+    </div>
+  </div>
+
+  <div class="resumen__total">
+    <strong>Total:</strong> $43.000
+  </div>
+</section>
+      </form>
     </section>
   </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__columna">
+      <h3 class="footer__titulo">Horario</h3>
+      <p>Lunes a sábado: 12pm - 8pm</p>
+      <p>Domingos: 12pm - 4pm</p>
+    </div>
+    <div class="footer__columna">
+      <h3 class="footer__titulo">Ubicación</h3>
+      <p>Girón, Santander</p>
+    </div>
+    <div class="footer__columna">
+      <h3 class="footer__titulo">Sígueme</h3>
+      <p><a href="https://www.instagram.com/Nano__0204" target="_blank" class="footer__link">@Nano__0204</a></p>
+    </div>
+  </footer>
+</body>
+</html>
